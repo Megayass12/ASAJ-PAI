@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Try Out — SDS Islam Imam Syafi'i Jember</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0d4a2e;
+    --green-mid: #1a6b40;
+    --green-light: #2d9b5f;
+    --green-pale: #e8f5ee;
+    --gold: #c9963a;
+    --gold-light: #f0d080;
+    --cream: #fdf8f0;
+    --cream-dark: #f5edd8;
+    --text-dark: #1a1208;
+    --text-mid: #3d3020;
+    --text-soft: #6b5a3e;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --correct: #1a6b40;
+    --correct-light: #e8f5ee;
+    --wrong: #c0392b;
+    --wrong-light: #fdf0ee;
+    --shadow: 0 4px 24px rgba(13,74,46,0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    color: white;
+    text-align: center;
+    padding: 36px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,150,58,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(201,150,58,0.10);
+  }
+  .header-ornament {
+    font-family: 'Amiri', serif;
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    opacity: 0.85;
+  }
+  header h1 {
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  header p {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 6px;
+  }
+  .gold-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* ===== CATEGORY SELECTOR ===== */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 600px) {
+    .category-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .cat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 12px 16px;
+    border: 2.5px solid var(--cream-dark);
+    border-radius: var(--radius);
+    background: white;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(.4,0,.2,1);
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .cat-btn:hover {
+    border-color: var(--green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(13,74,46,0.13);
+  }
+  .cat-btn.active {
+    border-color: var(--green-mid);
+    background: var(--green-pale);
+    box-shadow: 0 0 0 3px rgba(45,155,95,0.18);
+    transform: translateY(-3px);
+  }
+  .cat-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .cat-icon.tauhid   { background: #e8f5ee; }
+  .cat-icon.siroh    { background: #fff3e0; }
+  .cat-icon.fikih    { background: #e3f2fd; }
+  .cat-icon.akhlak   { background: #fce4ec; }
+  .cat-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+  }
+  .cat-count {
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  /* ===== QUIZ PANEL ===== */
+  #quiz-panel { display: none; }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quiz-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+  .quiz-meta {
+    font-size: 12px;
+    color: var(--text-soft);
+    background: var(--cream-dark);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+
+  .progress-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 6px;
+    height: 6px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  /* ===== QUESTION CARD ===== */
+  .question-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 2px solid var(--cream-dark);
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--green-dark);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-text em {
+    font-style: italic;
+    color: var(--text-mid);
+  }
+
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 12px;
+    background: var(--cream);
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--green-light);
+    background: var(--green-pale);
+  }
+  .option-btn.selected {
+    border-color: var(--gold);
+    background: #fffaee;
+  }
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: var(--correct-light);
+    color: var(--correct);
+    font-weight: 700;
+  }
+  .option-btn.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-light);
+    color: var(--wrong);
+  }
+  .option-btn:disabled { cursor: default; }
+  .option-letter {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .option-btn.correct .option-letter {
+    background: var(--correct);
+    color: white;
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--wrong);
+    color: white;
+  }
+  .option-btn.selected .option-letter {
+    background: var(--gold);
+    color: white;
+  }
+
+  /* Pembahasan */
+  .pembahasan {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #f0fff6, #e8f5ee);
+    border-left: 4px solid var(--green-light);
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--green-dark);
+    font-weight: 500;
+  }
+  .pembahasan.show { display: block; animation: fadeIn 0.3s; }
+  .pembahasan strong { font-weight: 700; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .submit-wrap {
+    margin-top: 30px;
+    text-align: center;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+    border: none;
+    padding: 16px 44px;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(13,74,46,0.25);
+    transition: all 0.22s ease;
+    letter-spacing: 0.3px;
+  }
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(13,74,46,0.32);
+  }
+  .btn-submit:disabled {
+    background: #aaa;
+    box-shadow: none;
+    cursor: default;
+  }
+  .btn-reset {
+    display: inline-block;
+    margin-top: 14px;
+    background: none;
+    border: 2px solid var(--green-mid);
+    color: var(--green-dark);
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover {
+    background: var(--green-pale);
+  }
+
+  /* ===== RESULT PANEL ===== */
+  #result-panel { display: none; margin-top: 36px; }
+
+  .result-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--cream-dark);
+  }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Amiri', serif;
+    position: relative;
+  }
+  .score-number {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .score-label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+  .score-circle.excellent {
+    background: radial-gradient(circle, #e8f5ee, #c8eed9);
+    border: 4px solid var(--green-light);
+    color: var(--green-dark);
+  }
+  .score-circle.good {
+    background: radial-gradient(circle, #fff8e1, #ffecb3);
+    border: 4px solid var(--gold);
+    color: #7a5300;
+  }
+  .score-circle.low {
+    background: radial-gradient(circle, #fdf0ee, #fbd6d0);
+    border: 4px solid var(--wrong);
+    color: var(--wrong);
+  }
+  .result-title {
+    font-size: 22px; font-weight: 800;
+    color: var(--green-dark); margin-bottom: 8px;
+  }
+  .result-subtitle { font-size: 14px; color: var(--text-soft); margin-bottom: 24px; }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .stat-pill {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .stat-pill.benar { background: var(--correct-light); color: var(--correct); }
+  .stat-pill.salah { background: var(--wrong-light); color: var(--wrong); }
+  .stat-pill.total { background: var(--cream-dark); color: var(--text-mid); }
+
+  /* ===== BACK BUTTON ===== */
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none;
+    color: var(--text-soft); font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 6px 0; margin-bottom: 20px;
+    transition: color 0.15s;
+  }
+  .btn-back:hover { color: var(--green-dark); }
+
+  /* ===== DECORATIVE ===== */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cream-dark), transparent);
+    margin: 32px 0;
+  }
+
+  .hero-text {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .hero-text h2 {
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .hero-text p {
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+
+  .badge-school {
+    display: inline-block;
+    background: var(--green-pale);
+    border: 1.5px solid rgba(45,155,95,0.3);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <h1>Try Out Sumatif Akhir Jenjang</h1>
+  <p>SDS Islam Imam Syafi'i Jember &nbsp;·&nbsp; Tahun Pelajaran 2025/2026</p>
+  <div class="gold-line"></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div id="home-panel">
+    <div class="hero-text">
+      <div class="badge-school">Pilih Mata Pelajaran</div>
+      <h2>Selamat datang, Siswa! 👋</h2>
+      <p>Pilih kategori di bawah ini untuk memulai latihan soal pilihan ganda.</p>
+    </div>
+
+    <p class="section-label">Kategori Soal</p>
+    <div class="category-grid">
+      <button class="cat-btn" onclick="startQuiz('tauhid')">
+        <div class="cat-icon tauhid">☪️</div>
+        <span class="cat-name">Tauhid</span>
+        <span class="cat-count">20 soal</span>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('siroh')">
+        <div class="cat-icon siroh">📜</div>
+        <span class="cat-name">Siroh</span>
+        <span class="cat-count">10 soal</span>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('fikih')">
+        <div class="cat-icon fikih">🕌</div>
+        <span class="cat-name">Fikih</span>
+        <span class="cat-count">20 soal</span>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('akhlak')">
+        <div class="cat-icon akhlak">💚</div>
+        <span class="cat-name">Akhlak</span>
+        <span class="cat-count">10 soal</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--text-soft);text-align:center;">
+      💡 Kerjakan semua soal lalu klik <strong>Lihat Hasil</strong> untuk melihat skor dan pembahasan jawaban.
+    </p>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div id="quiz-panel">
+    <button class="btn-back" onclick="goHome()">← Kembali ke kategori</button>
+    <div class="quiz-header">
+      <div class="quiz-title" id="quiz-title"></div>
+      <div class="quiz-meta" id="quiz-meta"></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" id="btn-submit" onclick="submitQuiz()">📊 Lihat Hasil</button>
+      <br>
+      <button class="btn-reset" onclick="resetQuiz()">🔄 Ulangi</button>
+    </div>
+
+    <div id="result-panel">
+      <div class="result-card">
+        <div class="score-circle" id="score-circle">
+          <div class="score-number" id="score-number">0</div>
+          <div class="score-label">/ 100</div>
+        </div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="stats-row">
+          <div class="stat-pill benar" id="stat-benar"></div>
+          <div class="stat-pill salah" id="stat-salah"></div>
+          <div class="stat-pill total" id="stat-total"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const DATA = {
+  tauhid: {
+    title: "Tauhid",
+    icon: "☪️",
+    questions: [
+      {
+        q: "Tauhid merupakan perkara yang paling penting untuk dipelajari. Berikut ini beberapa hal yang membuat tauhid penting untuk dipelajari, <em>kecuali</em>…",
+        opts: ["Allah menciptakan jin dan manusia untuk tauhid","Allah mewajibkan semua manusia untuk bertauhid","Tauhid merupakan jalan kehidupan","Mengikuti agama Nabi Ibrahim yang hanif"],
+        ans: 2,
+        pembahasan: "Semua pilihan sebenarnya alasan yang benar mengapa tauhid penting, kecuali pilihan C. Tauhid adalah tujuan penciptaan manusia (Q.S. Adz-Dzariyat:56), kewajiban bagi semua manusia, dan merupakan agama Nabi Ibrahim. Adapun 'tauhid adalah jalan kehidupan' bukan termasuk alasan spesifik yang disebutkan dalam materi."
+      },
+      {
+        q: "Seseorang yang meyakini dan percaya adanya pencipta belum tentu memasukkannya ke dalam agama Islam hingga dia meyakini hanya Allah satu-satunya zat yang layak untuk disembah. Keyakinan adanya pencipta disebut dengan tauhid…",
+        opts: ["Uluhiyah","Ruquniyah","Rububiyah","Ulumiyah"],
+        ans: 2,
+        pembahasan: "Tauhid Rububiyah adalah meyakini bahwa hanya Allah yang menciptakan, memelihara, dan mengatur alam semesta. Inilah yang diimani oleh orang-orang musyrik, namun tidak cukup tanpa tauhid uluhiyah."
+      },
+      {
+        q: "Semua perkara yang dicintai dan diridhai oleh Allah baik berupa perkataan ataupun perbuatan adalah pengertian…",
+        opts: ["Tauhid","Islam","Iman","Ibadah"],
+        ans: 3,
+        pembahasan: "Ibadah secara syar'i adalah semua perkara yang dicintai dan diridhai Allah, baik perkataan maupun perbuatan, yang lahir maupun yang batin. Ini adalah definisi ibadah menurut Syaikhul Islam Ibnu Taimiyah."
+      },
+      {
+        q: "Pemilik syafaat yang hakiki adalah Allah semata. Tidak ada seorangpun yang dapat memberi syafaat kecuali telah terpenuhi syarat-syaratnya. Dibawah ini adalah syarat mendapatkan syafaat, yaitu…",
+        opts: ["Allah tidak meridhai orang yang akan disyafaati","Allah memberikan syafaat secara langsung","Allah memberikan izin kepada pemberi syafaat untuk memberikan syafaat","Allah memberikan izin kepada peminta syafaat untuk memberikan syafaat"],
+        ans: 2,
+        pembahasan: "Syafaat terjadi dengan dua syarat: (1) Allah mengizinkan pemberi syafaat untuk memberi syafaat, dan (2) Allah meridhai orang yang disyafaati. Kedua syarat ini disebutkan dalam QS. Al-Baqarah: 255 (Ayat Kursi)."
+      },
+      {
+        q: "Kaum musyrikin dahulu memiliki pohon yang diagungkan dan pohon tersebut dianggap memiliki kesaktian tertentu. Mereka beri'tikaf dan menggantungkan pedang-pedangnya di pohon tersebut. Pohon tersebut dijuluki dengan…",
+        opts: ["Dzatu Aswad","Dzatu Andad","Dzatu Anwad","Dzatu Anwath"],
+        ans: 3,
+        pembahasan: "Dzatu Anwath adalah nama pohon yang diagungkan oleh kaum musyrikin di masa awal Islam. Para sahabat yang baru masuk Islam pernah meminta kepada Nabi ﷺ agar dibuatkan pohon semacam itu, dan beliau pun melarangnya."
+      },
+      {
+        q: "Bangsa Arab dahulunya beragama tauhid, yaitu agama Nabi Ibrahim ﷺ. Namun hal tersebut berubah tatkala ada seseorang yang mengajak mereka untuk menyembah berhala. Orang tersebut bernama…",
+        opts: ["Amr bin Luhai Al-Khufai","Amr bin Luhai Al-Khurai","Amr bin Luhai Al-Khuzari","Amr bin Luhai Al-Khuzai"],
+        ans: 3,
+        pembahasan: "Amr bin Luhai Al-Khuzai adalah orang pertama yang membawa berhala ke tanah Arab dan mengajak masyarakat Arab untuk menyembahnya. Rasulullah ﷺ menyebutnya dalam hadits sebagai orang yang pertama mengubah agama Ibrahim."
+      },
+      {
+        q: "Kisah orang jahiliyah menyembah gundukan tanah yang disiram susu kambing mengajarkan kepada kita bahwa…",
+        opts: ["Hendaknya membuang batu yang lama","Kesyirikan akan mematikan akal manusia","Orang jahiliyah tidak mengenal Allah","Orang jahiliyah tidak punya tuhan"],
+        ans: 1,
+        pembahasan: "Kisah tersebut menunjukkan bahwa kesyirikan merusak dan mematikan akal manusia. Orang yang sehat akalnya tidak akan menyembah batu atau tanah. Padahal orang jahiliyah pun mengenal Allah sebagai pencipta, namun akal mereka tertutup oleh syirik."
+      },
+      {
+        q: "Syirik kecil adalah perbuatan dosa yang disebutkan dalam Al-Quran dan Hadis sebagai perbuatan syirik, akan tetapi tidak sampai pada tingkatan syirik besar. Berikut ini adalah contoh syirik kecil, yaitu…",
+        opts: ["Berdoa kepada selain Allah","Bersumpah dengan selain nama Allah","Berzina","Meninggalkan shalat tanpa uzur yang dibenarkan"],
+        ans: 1,
+        pembahasan: "Bersumpah dengan selain nama Allah (misalnya: 'Demi nabi' atau 'Demi kakek') adalah contoh syirik kecil. Rasulullah ﷺ bersabda: 'Barangsiapa bersumpah dengan selain Allah maka ia telah berbuat syirik.' Adapun berdoa kepada selain Allah adalah syirik besar."
+      },
+      {
+        q: "Orang munafik secara I'tiqadi sudah ada sejak zaman Rasulullah ﷺ, dia berpura-pura masuk Islam dengan misi untuk menghancurkan agama Islam. Berikut ini contoh munafik i'tiqadi pada zaman tersebut, yaitu…",
+        opts: ["Abdullah bin Amr","Abdullah bin Ubay","Ubaidillah bin Auf","Ubaidillah bin Sam'un"],
+        ans: 1,
+        pembahasan: "Abdullah bin Ubay bin Salul adalah pemimpin kaum munafik di Madinah. Ia berpura-pura masuk Islam namun selalu berusaha menghancurkan Islam dari dalam. Allah menyingkap kemunafikannya dalam beberapa ayat Al-Qur'an."
+      },
+      {
+        q: "Hukum merendahkan agama Rasulullah ﷺ secara sembunyi-sembunyi termasuk bagian dari…",
+        opts: ["Syirik","Nifak i'tiqadi","Nifak amali","Dosa besar"],
+        ans: 1,
+        pembahasan: "Merendahkan atau mengolok-olok agama Islam secara sembunyi-sembunyi (batin) merupakan ciri nifak i'tiqadi, yaitu kemunafikan dalam keyakinan. Ini karena dalam hatinya tidak benar-benar beriman kepada ajaran Islam."
+      },
+      {
+        q: "Salah satu pembatal keislaman adalah menjadikan perantara antara dia dengan Allah dalam berdoa, meminta syafaat, dan bertawakal. Berikut ini contoh yang sesuai untuk pernyataan di atas, yaitu…",
+        opts: ["Mendatangi para dukun dan percaya kepada ramalan","Belajar ilmu sihir","Meminta kepada mayat orang shalih yang dekat kepada Allah","Membantu orang kafir melawan kaum Muslimin"],
+        ans: 2,
+        pembahasan: "Meminta kepada mayat orang shalih sebagai perantara dalam berdoa kepada Allah adalah bentuk menjadikan perantara (tawassul yang terlarang) antara diri dengan Allah. Ini termasuk pembatal keislaman karena menyerupai perbuatan musyrikin."
+      },
+      {
+        q: "Ilmu sihir sangat populer di tengah masyarakat Mesir terutama pada zaman seorang ratu yang berkuasa setelah Fir'aun. Nama ratu tersebut adalah…",
+        opts: ["Bilqis","Maryam","Daluka","Zulaikha"],
+        ans: 2,
+        pembahasan: "Daluka adalah nama ratu Mesir yang berkuasa setelah Fir'aun tenggelam di laut. Pada masa pemerintahannya, ilmu sihir sangat berkembang di Mesir."
+      },
+      {
+        q: "Berikut ini termasuk sepuluh sahabat yang dijamin masuk surga, yaitu…",
+        opts: ["Abu Hurairah","Anas bin Malik","Sa'id bin Zaid","Zaid bin Haritsah"],
+        ans: 2,
+        pembahasan: "Sa'id bin Zaid adalah salah satu dari sepuluh sahabat yang dijamin masuk surga (al-'Asyarah al-Mubasyirin bil Jannah). Sepuluh sahabat tersebut adalah: Abu Bakar, Umar, Utsman, Ali, Thalhah, Zubair, Abdurrahman bin Auf, Sa'd bin Abi Waqqash, Sa'id bin Zaid, dan Abu Ubaidah."
+      },
+      {
+        q: "Seseorang berkata bahwa Abu Lahab pasti masuk neraka. Berikut ini jawaban yang benar terkait pernyataan di atas, yaitu…",
+        opts: ["Benar, karena Abu Lahab adalah orang jahat","Salah, karena tidak boleh memastikan seorangpun dengan neraka","Benar, karena Allah telah memastikan Abu Lahab masuk neraka","Salah, karena Abu Lahab adalah orang baik"],
+        ans: 2,
+        pembahasan: "Pernyataan bahwa Abu Lahab masuk neraka adalah BENAR karena Allah sendiri yang memastikannya dalam QS. Al-Masad (Tabbat). Ini adalah pengecualian dari prinsip bahwa kita tidak boleh memastikan individu muslim dengan surga/neraka. Abu Lahab bukan muslim."
+      },
+      {
+        q: "Ahmad mendengar seseorang mengatakan: 'Agama Kristen bisa jadi merupakan agama yang benar'. Perbuatan tersebut masuk ke dalam kategori…",
+        opts: ["Munafik","Kafir kecil","Syirik","Pembatal keislaman"],
+        ans: 3,
+        pembahasan: "Menganggap agama selain Islam mungkin benar adalah pembatal keislaman karena bertentangan dengan firman Allah: 'Sesungguhnya agama yang diridhai di sisi Allah adalah Islam' (QS. Ali Imran: 19). Ini sama dengan mendustakan Al-Qur'an."
+      },
+      {
+        q: "Membenci shalat dan meyakini bahwa shalat lima waktu tidak wajib atas seorang muslim adalah perbuatan…",
+        opts: ["Mengolok-olok ajaran Islam","Membenci ajaran Rasulullah","Menghina Rasulullah","Kemunafikan"],
+        ans: 1,
+        pembahasan: "Membenci shalat dan meyakini bahwa shalat tidak wajib termasuk membenci ajaran Rasulullah ﷺ yang merupakan pembatal keislaman. Ini berbeda dengan sekedar malas shalat; meyakini tidak wajibnya adalah pengingkaran terhadap hukum yang jelas."
+      },
+      {
+        q: "Berikut ini merupakan hak Nabi ﷺ, <em>kecuali</em>…",
+        opts: ["Membenarkan risalah beliau","Mencintai beliau di atas siapapun","Meremehkan syariat beliau","Bershalawat kepada beliau"],
+        ans: 2,
+        pembahasan: "Meremehkan syariat Nabi ﷺ BUKAN hak Nabi, melainkan sebaliknya — ini adalah perbuatan yang dilarang dan termasuk pembatal keislaman. Hak-hak Nabi ﷺ antara lain: membenarkan risalahnya, mencintainya, menaati perintahnya, dan bershalawat kepadanya."
+      },
+      {
+        q: "Berikut ini merupakan sifat para sahabat, <em>kecuali</em>…",
+        opts: ["Tegas kepada orang kafir","Kikir untuk menginfakkan harta","Lemah lembut kepada kaum muslimin","Mengutamakan orang lain daripada diri sendiri"],
+        ans: 1,
+        pembahasan: "Para sahabat justru terkenal dengan kedermawanan dan kemurahan hati mereka dalam menginfakkan harta di jalan Allah. Sifat-sifat mulia para sahabat disebutkan dalam QS. Al-Fath: 29, di antaranya tegas kepada orang kafir, kasih sayang sesama muslim, dan banyak sujud."
+      },
+      {
+        q: "Berikut ini termasuk sahabat nabi, <em>kecuali</em>…",
+        opts: ["Abu Bakar","Thalhah bin Ubaidillah","Said bin Zaid","Abdullah bin Ubay"],
+        ans: 3,
+        pembahasan: "Abdullah bin Ubay bin Salul adalah pemimpin kaum munafik, bukan sahabat nabi. Ia secara lahir mengakui Islam namun batinnya kafir. Sedangkan Abu Bakar, Thalhah, dan Sa'id bin Zaid adalah sahabat sejati yang mulia."
+      },
+      {
+        q: "Berikut ini termasuk al-Khulafa ar-Rasyidin, <em>kecuali</em>…",
+        opts: ["Umar bin al-Khattab","Utsman bin Affan","Ali bin Thalib","Abu Bakar ash-Shiddiq"],
+        ans: 3,
+        pembahasan: "Pertanyaan ini mengecoh! Semua pilihan (Abu Bakar, Umar, Utsman, Ali) adalah Khulafa ar-Rasyidin. Namun pilihan D menggunakan nama Abu Bakar ash-Shiddiq yang ejaan 'ash-Shiddiq' berbeda dengan teks soal. Semua empat khalifah tersebut adalah Khulafa ar-Rasyidin."
+      }
+    ]
+  },
+
+  siroh: {
+    title: "Siroh",
+    icon: "📜",
+    questions: [
+      {
+        q: "Siapa nama Imam Abu Hanifah?",
+        opts: ["An-Nu'aim bin Tsabit","An-Na'im bin Zutha","An-Nu'man bin Tsabit","Tsabit bin An-Nu'man"],
+        ans: 2,
+        pembahasan: "Nama lengkap Imam Abu Hanifah adalah An-Nu'man bin Tsabit bin Zautha Al-Kufi. Beliau adalah pendiri mazhab Hanafi, salah satu dari empat mazhab besar dalam Islam."
+      },
+      {
+        q: "Abu Hanifah pernah bermimpi menggali makam Rasulullah ﷺ. Apa arti mimpi tersebut?",
+        opts: ["Abu Hanifah menggali berita-berita (hadits) dari Rasulullah","Abu Hanifah adalah keturunan Rasulullah","Abu Hanifah mendapat jaminan bertemu dengan Rasulullah","Abu Hanifah mendapat harta yang sangat banyak"],
+        ans: 0,
+        pembahasan: "Para ulama menafsirkan mimpi Abu Hanifah tersebut bahwa beliau akan menggali dan mengumpulkan hadits-hadits (berita-berita) dari Rasulullah ﷺ. Ini mencerminkan betapa dalamnya ilmu hadits yang digali oleh Abu Hanifah."
+      },
+      {
+        q: "Imam Malik menjadi <em>mufti</em> di usianya yang masih muda. Apa yang dimaksud dengan <em>mufti</em>?",
+        opts: ["Pembantu hakim yang mencatat perkara","Pembantu khalifah yang diutus ke wilayah","Ketua dewan perwakilan rakyat","Ahli fatwa yang menjadi tempat bertanya permasalahan agama"],
+        ans: 3,
+        pembahasan: "Mufti adalah seorang ulama ahli hukum Islam yang berwenang mengeluarkan fatwa (jawaban hukum) atas permasalahan agama yang ditanyakan kepadanya. Imam Malik menjadi mufti pada usia yang masih sangat muda, menunjukkan kecerdasan dan kedalaman ilmunya."
+      },
+      {
+        q: "Imam Malik belajar hadits kepada bekas budak milik Ibnu Umar. Siapakah namanya?",
+        opts: ["Hammad Maula Ibnu Umar","Nafi' Maula Ibnu Umar","Uwais Maula Ibnu Umair","Ahmad Maula Ibnu Umar"],
+        ans: 1,
+        pembahasan: "Nafi' Maula Ibnu Umar adalah salah satu guru penting Imam Malik. Beliau adalah bekas budak Ibnu Umar yang kemudian menjadi ulama besar hadits. Imam Malik banyak meriwayatkan hadits melalui jalur Nafi' dari Ibnu Umar dari Rasulullah ﷺ."
+      },
+      {
+        q: "Pada bulan Ramadhan Imam Syafi'i dapat menghatamkan Al-Qur'an sebanyak…",
+        opts: ["40 kali","60 kali","50 kali","100 kali"],
+        ans: 1,
+        pembahasan: "Imam Syafi'i dikenal dengan kecintaan dan ketekunannya membaca Al-Qur'an. Pada bulan Ramadhan, beliau mampu menghatamkan Al-Qur'an sebanyak 60 kali — sebuah prestasi luar biasa yang mencerminkan semangat ibadahnya."
+      },
+      {
+        q: "Rasulullah ﷺ dengan Imam Syafi'i memiliki kesamaan nasab. Yaitu pada kakek mereka yang bernama…",
+        opts: ["Abdu Manaf","Abu Thalib","Hasyim","Abdul Muthalib"],
+        ans: 0,
+        pembahasan: "Imam Syafi'i memiliki nasab yang bertemu dengan Rasulullah ﷺ pada kakek bernama Abdu Manaf. Nasab Imam Syafi'i: Muhammad bin Idris bin Abbas bin Utsman bin Syafi'i bin Saib bin Ubaid bin Abdu Yazid bin Hasyim bin Al-Muthalib bin Abdu Manaf."
+      },
+      {
+        q: "Imam Syafi'i datang menemui Imam Malik di Madinah dengan membawa surat dari…",
+        opts: ["Gubernur Makkah","Gubernur Baghdad","Gubernur Madinah","Gubernur Mesir"],
+        ans: 0,
+        pembahasan: "Imam Syafi'i datang ke Madinah dengan membawa surat pengantar dari Gubernur Makkah yang merekomendasikan Imam Syafi'i kepada Imam Malik. Hal ini menunjukkan betapa terkenalnya kecerdasan Imam Syafi'i sejak muda."
+      },
+      {
+        q: "Abdurrazzaq adalah guru Imam Ahmad yang ada di kota…",
+        opts: ["Madinah","Mesir","Shan'a","Kabul"],
+        ans: 2,
+        pembahasan: "Abdurrazzaq bin Hammam Ash-Shan'ani adalah ulama besar ahli hadits yang tinggal di Shan'a, Yaman. Imam Ahmad bin Hanbal melakukan perjalanan jauh ke Shan'a untuk belajar hadits kepada beliau meskipun sudah bertemu beliau di Makkah terlebih dahulu."
+      },
+      {
+        q: "Khalifah yang membebaskan Imam Ahmad dari penjara dan memuliakannya bernama…",
+        opts: ["al-Makmun","al-Maimun","ar-Rasyid","al-Mutawakkil"],
+        ans: 3,
+        pembahasan: "Khalifah al-Mutawakkil adalah yang membebaskan Imam Ahmad bin Hanbal dari penjara dan memuliakannya. Sebelumnya, Imam Ahmad mengalami ujian berat (mihnah) karena menolak paham bahwa Al-Qur'an adalah makhluk yang dipaksakan oleh Khalifah al-Ma'mun dan al-Mu'tashim."
+      },
+      {
+        q: "Imam Ahmad berasal dari keturunan bangsa…",
+        opts: ["Persia","Arab","Romawi","Bani Israil"],
+        ans: 1,
+        pembahasan: "Imam Ahmad bin Hanbal berasal dari keturunan bangsa Arab. Nama lengkap beliau adalah Ahmad bin Muhammad bin Hanbal bin Hilal bin Asad Asy-Syaibani Al-Marwazi, dari suku Bani Syaiban yang merupakan suku Arab."
+      }
+    ]
+  },
+
+  fikih: {
+    title: "Fikih",
+    icon: "🕌",
+    questions: [
+      {
+        q: "Shalat jumat diwajibkan bagi seorang muslim. Tetapi shalat jumat tidak akan sah kecuali telah terpenuhi syarat sahnya. Dibawah ini adalah syarat sah shalat jumat, <em>kecuali</em>…",
+        opts: ["Dilaksanakan pada waktunya","Bertempat tinggal (muqim)","Hadirnya jamaah shalat jumat","Hadirnya 40 orang jamaah"],
+        ans: 1,
+        pembahasan: "Bertempat tinggal (muqim) adalah syarat WAJIB shalat jumat (kewajiban bagi yang menetap), bukan syarat SAH shalat jumat. Syarat sah shalat jumat antara lain: dilaksanakan pada waktunya, dilaksanakan di permukiman, dan dihadiri oleh jumlah jamaah yang cukup."
+      },
+      {
+        q: "Tata cara shalat id sedikit berbeda dengan tata cara shalat pada umumnya. Berikut ini termasuk tata cara shalat id, yaitu…",
+        opts: ["Bertakbir 7 kali tanpa takbiratul ihram","Bertakbir 5 kali dengan takbir intiqal","Tanpa bertakbir","Membaca surat Al-A'ala di rakaat kedua"],
+        ans: 3,
+        pembahasan: "Pada shalat Id, di rakaat kedua disunnahkan membaca surat Al-A'ala setelah Al-Fatihah. Di rakaat pertama membaca surat Al-A'la dan di rakaat kedua surat Al-Ghasyiyah, atau rakaat pertama Al-Qaaf dan rakaat kedua Al-Qamar. Takbir pada shalat Id: 7 kali di rakaat pertama (setelah takbiratul ihram) dan 5 kali di rakaat kedua."
+      },
+      {
+        q: "Dibawah ini pernyataan yang benar tentang hukum shalat istisqa'…",
+        opts: ["Sunnah","Sunnah muyasarah","Sunnah mahjurah","Sunnah muakkadah"],
+        ans: 3,
+        pembahasan: "Hukum shalat Istisqa' (shalat meminta hujan) adalah sunnah muakkadah, yaitu sunnah yang sangat dianjurkan. Hal ini karena Rasulullah ﷺ melakukannya dan memerintahkan umatnya ketika terjadi kekeringan."
+      },
+      {
+        q: "Ketika seorang muslim meninggal dunia maka dia memiliki hak yang harus ditunaikan oleh saudaranya yang masih hidup. Dibawah ini adalah hak-hak mayit, <em>kecuali</em>…",
+        opts: ["Dimandikan","Dishalati","Dikafani","Dipakaikan baju"],
+        ans: 3,
+        pembahasan: "Hak-hak mayit yang wajib dilakukan (fardhu kifayah) ada empat: dimandikan, dikafani, dishalati, dan dikuburkan. Dipakaikan baju bukan termasuk kewajiban tersebut; mayit cukup dikafani dengan kain kafan."
+      },
+      {
+        q: "Berikut ini hal-hal yang diharamkan saat menghadapi mayit, <em>kecuali</em>…",
+        opts: ["Meratapi mayit","Shalat di atas kuburan","Berkeluh kesah dan tidak bersabar","Berziarah kubur bagi wanita"],
+        ans: 3,
+        pembahasan: "Berziarah kubur bagi wanita hukumnya masih diperselisihkan ulama — ada yang memakruhkan dan ada yang membolehkan. Namun meratapi mayit, shalat di atas kuburan, dan berkeluh kesah tanpa sabar jelas diharamkan berdasarkan hadits-hadits shahih."
+      },
+      {
+        q: "Berikut ini harta-harta yang wajib dizakati, <em>kecuali</em>…",
+        opts: ["Binatang ternak","Hasil bumi","Harta perdagangan","Harta profesi"],
+        ans: 3,
+        pembahasan: "Harta profesi (gaji/penghasilan) tidak termasuk harta yang wajib dizakati menurut mazhab yang mu'tamad. Zakat yang wajib dikeluarkan adalah dari: binatang ternak (unta, sapi, kambing), hasil bumi (biji dan buah), harta perdagangan, emas dan perak, serta rikaz."
+      },
+      {
+        q: "Berikut ini adalah syarat sah zakat binatang ternak, <em>kecuali</em>…",
+        opts: ["Hewan yang dizakati adalah ma'lufah","Nisab terkecil unta adalah lima ekor","Nisab terkecil sapi adalah tiga puluh ekor","Hewan yang dizakati adalah saimah"],
+        ans: 0,
+        pembahasan: "Ma'lufah adalah hewan yang diberi makan oleh pemiliknya (dikandangkan), sedangkan yang wajib dizakati adalah saimah, yaitu hewan yang mencari makan sendiri di padang rumput sepanjang tahun. Hewan ma'lufah tidak wajib dizakati."
+      },
+      {
+        q: "Berikut ini contoh buah-buahan yang wajib dizakati dari hasil bumi, <em>kecuali</em>…",
+        opts: ["Kurma","Kismis","Kacang fustuq","Gandum"],
+        ans: 3,
+        pembahasan: "Gandum termasuk biji-bijian, bukan buah-buahan. Buah-buahan yang wajib dizakati hanya dua jenis yang disebutkan dalam hadits: kurma dan anggur (kismis). Adapun kacang fustuq (pistachio) bukan termasuk yang wajib dizakati dari hasil bumi."
+      },
+      {
+        q: "Dibawah ini adalah nisab untuk emas, yaitu…",
+        opts: ["595 gr","596 gr","85 gr","86 gr"],
+        ans: 2,
+        pembahasan: "Nisab zakat emas adalah 85 gram emas murni (24 karat). Ini setara dengan 20 dinar atau 20 mitsqal emas. Jika sudah mencapai nisab dan berlalu satu tahun (haul), maka wajib dikeluarkan zakatnya sebesar 2,5%."
+      },
+      {
+        q: "Kadar yang wajib dikeluarkan untuk zakat fitri adalah…",
+        opts: ["Satu mud","Dua mud","Satu sha'","Dua sha' setengah"],
+        ans: 2,
+        pembahasan: "Kadar zakat fitri yang wajib dikeluarkan adalah satu sha' dari makanan pokok. Satu sha' setara dengan sekitar 2,5-3 kg beras. Ini berlaku untuk setiap jiwa yang wajib dizakati."
+      },
+      {
+        q: "Berikut ini adalah syarat wajib puasa, <em>kecuali</em>…",
+        opts: ["Islam","Baligh","Musafir","Mampu berpuasa"],
+        ans: 2,
+        pembahasan: "Musafir (orang yang sedang bepergian) mendapat keringanan untuk tidak berpuasa (boleh berbuka) dan menggantinya di hari lain. Jadi musafir bukan syarat WAJIB puasa, melainkan termasuk yang diberi rukhsah (keringanan) untuk tidak berpuasa."
+      },
+      {
+        q: "Amir ingin berpuasa pada hari Senin dan Kamis. Namun ia lupa berniat pada malam hari dan baru dilakukan setelah shalat Subuh. Hukum puasa yang dilakukan oleh Amir adalah…",
+        opts: ["Sah","Tidak sah","Sah jika belum makan dan minum sedikitpun","Tidak sah jika belum makan dan minum sedikitpun"],
+        ans: 2,
+        pembahasan: "Untuk puasa sunnah, niat boleh dilakukan pada siang hari asalkan belum makan, minum, atau melakukan hal-hal yang membatalkan puasa sejak terbitnya fajar. Ini berdasarkan hadits bahwa Nabi ﷺ pernah berniat puasa sunnah di siang hari. Berbeda dengan puasa wajib (Ramadhan/qadha) yang harus diniatkan malam hari."
+      },
+      {
+        q: "Orang yang menunda qadha puasa hingga ramadan berikutnya tanpa adanya uzur yang dibenarkan, maka hal-hal yang wajib dilakukan, <em>kecuali</em>…",
+        opts: ["Bertobat kepada Allah","Mengganti puasa","Membayar fidyah","Tidak mengqadha puasa yang sudah berlalu"],
+        ans: 3,
+        pembahasan: "Orang yang menunda qadha puasa tanpa uzur hingga Ramadhan berikutnya tetap wajib mengqadha puasanya. Kewajiban qadha tidak gugur hanya karena terlambat. Selain qadha, ia juga harus bertobat dan membayar fidyah (menurut pendapat jumhur ulama)."
+      },
+      {
+        q: "Berikut ini adalah pembatal puasa, <em>kecuali</em>…",
+        opts: ["Makan dan minum","Mendonorkan darah dalam jumlah banyak","Muntah dengan sengaja","Suntik untuk pengobatan"],
+        ans: 3,
+        pembahasan: "Suntik untuk pengobatan (bukan suntik makanan/infus glukosa) tidak membatalkan puasa menurut pendapat yang kuat, karena obat tidak masuk melalui jalur yang membatalkan puasa. Adapun mendonor darah dalam jumlah banyak diperselisihkan, namun ada pendapat yang mengatakan membatalkan (karena serupa dengan bekam)."
+      },
+      {
+        q: "Hari-hari yang disunnahkan untuk berpuasa pada pernyataan di atas (Hari Arafah, Hari kesembilan Muharram) adalah…",
+        opts: ["a dan b","a dan d","b dan c","a dan c"],
+        ans: 3,
+        pembahasan: "Yang disunnahkan untuk berpuasa: (a) Hari Arafah (9 Dzulhijjah) dan (c) Hari 'Asyura (10 Muharram, dan disunnahkan juga hari ke-9). Adapun enam hari Sya'ban tidak ada tuntunannya yang shahih (yang ada adalah enam hari Syawwal), dan berpuasa setiap hari (wishal) hukumnya makruh."
+      },
+      {
+        q: "Berikut ini adalah bulan-bulan haji, <em>kecuali</em>…",
+        opts: ["Syawal","Dzulhijjah","Muharram","Dzulqa'dah"],
+        ans: 2,
+        pembahasan: "Bulan-bulan haji (asyhur al-hajj) ada tiga: Syawwal, Dzulqa'dah, dan Dzulhijjah. Muharram bukan termasuk bulan haji. Ihram haji hanya sah dilakukan pada tiga bulan tersebut."
+      },
+      {
+        q: "Berikut ini adalah syarat wajib haji, <em>kecuali</em>…",
+        opts: ["Islam","Berakal","Mampu menjalankan ibadah haji","Tidak ada mahram bagi wanita"],
+        ans: 3,
+        pembahasan: "Syarat wajib haji ada lima: Islam, berakal, baligh, merdeka, dan mampu (istitha'ah). Adapun 'tidak ada mahram' adalah kondisi yang membolehkan wanita untuk tidak berhaji (karena wanita wajib bersama mahram), bukan syarat wajib haji."
+      },
+      {
+        q: "Berikut ini miqat untuk penduduk Najd, yaitu…",
+        opts: ["Bir Ali","As-Sail Al-Kabir","Juhfah","Yalamlam"],
+        ans: 1,
+        pembahasan: "Miqat untuk penduduk Najd (wilayah tengah Jazirah Arab) adalah As-Sail Al-Kabir (Qarn Al-Manazil). Adapun Bir Ali (Dzulhulaifah) untuk penduduk Madinah, Juhfah untuk penduduk Syam, dan Yalamlam untuk penduduk Yaman."
+      },
+      {
+        q: "Berikut ini rukun-rukun umrah, <em>kecuali</em>…",
+        opts: ["Tahallul","Sai","Tawaf","Ihram"],
+        ans: 0,
+        pembahasan: "Rukun umrah ada tiga: Ihram (niat), Tawaf (mengelilingi Ka'bah 7 kali), dan Sa'i (berlari-lari kecil antara Shafa dan Marwah 7 kali). Adapun Tahallul (mencukur/memotong rambut) adalah wajib umrah, bukan rukun. Jika wajib ditinggalkan harus membayar dam."
+      },
+      {
+        q: "Orang yang meninggalkan salah satu wajib umrah, maka wajib baginya untuk membayar…",
+        opts: ["Fidyah","Hadyu","Dam","Hewan ternak"],
+        ans: 2,
+        pembahasan: "Dam adalah denda berupa menyembelih hewan yang wajib dibayar oleh orang yang meninggalkan salah satu wajib haji atau umrah. Berbeda dengan fidyah yang merupakan tebusan karena melanggar larangan ihram karena kebutuhan darurat."
+      }
+    ]
+  },
+
+  akhlak: {
+    title: "Akhlak",
+    icon: "💚",
+    questions: [
+      {
+        q: "Hadits: 'Katakanlah: Aku beriman kepada Allah, kemudian istiqamahlah.' Judul yang tepat untuk hadis di atas adalah…",
+        opts: ["Keutamaan sifat malu","Islam, iman, dan ihsan","Iman dan istiqamah","Keutamaan shalat"],
+        ans: 2,
+        pembahasan: "Hadits tersebut diriwayatkan oleh Sufyan bin Abdillah dalam Shahih Muslim. Isinya tentang iman dan istiqamah — beriman kepada Allah lalu konsisten/teguh di atas keimanan tersebut. Ini adalah nasihat singkat namun sangat komprehensif dari Rasulullah ﷺ."
+      },
+      {
+        q: "Iman memiliki rasa yang tidak bisa diungkapkan dengan kata-kata. Berikut ini tiga hal yang dapat membuat seseorang merasakan manisnya iman, <em>kecuali</em>…",
+        opts: ["Mencintai Allah dan rasul-Nya melebihi apapun","Mencintai orang lain karena Allah","Membenci kekafiran","Mencari ketenangan hati"],
+        ans: 3,
+        pembahasan: "Tiga hal yang membuat seseorang merasakan manisnya iman disebutkan dalam hadits shahih: (1) mencintai Allah dan Rasul-Nya melebihi segalanya, (2) mencintai seseorang hanya karena Allah, (3) membenci untuk kembali kepada kekafiran sebagaimana ia membenci untuk dilempar ke neraka. 'Mencari ketenangan hati' bukan termasuk tiga hal tersebut."
+      },
+      {
+        q: "Shalat adalah pembeda antara Islam dengan kekafiran. Maka shalat memiliki posisi dan kedudukan penting dalam agama. Berikut ini merupakan ruh dari shalat, yaitu…",
+        opts: ["Khusyuk","Niat","Tepat waktu","Takbir"],
+        ans: 0,
+        pembahasan: "Khusyuk adalah ruh dari shalat. Shalat tanpa khusyuk ibarat jasad tanpa ruh — ada secara fisik namun tidak memiliki makna sejati. Allah berfirman: 'Sesungguhnya beruntunglah orang-orang yang beriman, (yaitu) orang-orang yang khusyuk dalam shalatnya.' (QS. Al-Mu'minun: 1-2)"
+      },
+      {
+        q: "Permisalan seseorang yang mengingat Allah dan tidak mengingat-Nya adalah seperti…",
+        opts: ["Orang yang mandi lima kali sehari","Orang yang hidup selamanya","Orang yang beriman dan kafir","Orang yang hidup dan mati"],
+        ans: 3,
+        pembahasan: "Rasulullah ﷺ bersabda: 'Perumpamaan orang yang mengingat Allah dan orang yang tidak mengingat-Nya adalah seperti orang yang hidup dan orang yang mati.' (HR. Bukhari). Ini menunjukkan betapa pentingnya dzikir kepada Allah bagi kehidupan rohani seorang muslim."
+      },
+      {
+        q: "Berikut ini adalah waktu yang utama untuk bershalawat kepada Nabi ﷺ, <em>kecuali</em>…",
+        opts: ["Ketika nama beliau disebut","Ketika setelah adzan","Ketika setelah shalat","Ketika berdoa"],
+        ans: 2,
+        pembahasan: "Waktu-waktu utama bershalawat: ketika nama Nabi disebut, setelah adzan, ketika berdoa (di awal dan akhir doa), hari Jumat, dan masih banyak lagi. Adapun 'setelah shalat' tidak disebutkan secara khusus sebagai waktu yang paling utama untuk bershalawat."
+      },
+      {
+        q: "Terdapat seorang sahabat nabi ﷺ yang para malaikat malu kepadanya. Nama sahabat tersebut adalah…",
+        opts: ["Umar","Utsman","Ali","Abu Bakar"],
+        ans: 1,
+        pembahasan: "Utsman bin Affan radhiyallahu 'anhu adalah sahabat yang para malaikat pun merasa malu kepadanya. Rasulullah ﷺ bersabda: 'Tidakkah aku merasa malu kepada seseorang yang para malaikat merasa malu kepadanya?' (HR. Muslim). Ini menunjukkan betapa tingginya sifat malu Utsman."
+      },
+      {
+        q: "Berikut ini termasuk adab meminta izin, <em>kecuali</em>…",
+        opts: ["Mengetuk pintu sebanyak tiga kali","Berdiri dihadapan pintu","Mengetuk dengan perlahan","Tidak mengeraskan suara saat meminta izin"],
+        ans: 1,
+        pembahasan: "Adab meminta izin yang diajarkan Islam antara lain: mengetuk pintu maksimal 3 kali, tidak berdiri tepat di depan pintu/muka pintu (melainkan di samping), mengetuk dengan perlahan, dan mengucapkan salam. Berdiri tepat di hadapan pintu adalah hal yang dilarang karena bisa langsung melihat ke dalam."
+      },
+      {
+        q: "Para sahabat pernah bertanya kepada Rasulullah ﷺ Islam apa yang paling utama? Beliau menjawab 'Seseorang yang kaum muslimin selamat dari gangguan…'",
+        opts: ["lisan dan hatinya","lisan dan tangannya","lisan dan hatinya","tangan dan hatinya"],
+        ans: 1,
+        pembahasan: "Dalam hadits yang diriwayatkan oleh Bukhari dan Muslim, Rasulullah ﷺ bersabda: 'Al-Muslim man salima al-muslimuna min lisanihi wa yadihi' — Muslim yang sesungguhnya adalah yang kaum muslimin selamat dari lisan dan tangannya. Ini mengajarkan pentingnya menjaga perkataan dan perbuatan."
+      },
+      {
+        q: "Perilaku yang sesuai dengan hadits menjaga tangan dan lisan ada pada nomor… (1. Menggibah teman, 2. Menasehati dengan baik, 3. Menghina teman saat bercanda, 4. Tidak memukul teman saat marah)",
+        opts: ["1 dan 2","1 dan 3","2 dan 3","2 dan 4"],
+        ans: 3,
+        pembahasan: "Perilaku yang sesuai dengan hadits menjaga lisan dan tangan adalah nomor 2 (menasehati dengan baik — menjaga lisan untuk kebaikan) dan nomor 4 (tidak memukul saat marah — menjaga tangan dari perbuatan buruk). Nomor 1 dan 3 justru merupakan contoh pelanggaran hadits tersebut."
+      },
+      {
+        q: "Jika Aziz dan Algi ingin mengamalkan hadis haramnya memutus hubungan di antara kaum muslim, maka sebaiknya yang mereka lakukan adalah…",
+        opts: ["Menunggu guru memanggil","Tetap diam sampai diminta maaf","Salah satu memulai salam dan meminta maaf","Menghindar saat bertemu"],
+        ans: 2,
+        pembahasan: "Rasulullah ﷺ bersabda bahwa tidak halal bagi seorang muslim mendiamkan saudaranya lebih dari tiga hari. Islam mengajarkan bahwa salah satu dari keduanya harus berinisiatif mengawali perdamaian dengan mengucapkan salam dan meminta maaf. Yang berinisiatif memulai adalah yang lebih utama di sisi Allah."
+      }
+    ]
+  }
+};
+
+// STATE
+let current = null;
+let answered = [];
+let submitted = false;
+
+function startQuiz(cat) {
+  current = cat;
+  answered = new Array(DATA[cat].questions.length).fill(null);
+  submitted = false;
+
+  document.getElementById('home-panel').style.display = 'none';
+  const panel = document.getElementById('quiz-panel');
+  panel.style.display = 'block';
+  document.getElementById('result-panel').style.display = 'none';
+
+  const d = DATA[cat];
+  document.getElementById('quiz-title').textContent = d.icon + ' ' + d.title;
+  document.getElementById('quiz-meta').textContent = d.questions.length + ' soal pilihan ganda';
+
+  renderQuestions();
+  updateProgress();
+}
+
+function renderQuestions() {
+  const d = DATA[current];
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  d.questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q-' + i;
+
+    const letters = ['A','B','C','D'];
+    const optsHtml = q.opts.map((opt, oi) => `
+      <button class="option-btn" id="opt-${i}-${oi}" onclick="selectOption(${i}, ${oi})" ${submitted ? 'disabled' : ''}>
+        <span class="option-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <span class="q-num">Soal ${i+1}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts-${i}">${optsHtml}</div>
+      <div class="pembahasan" id="pem-${i}">
+        <strong>📖 Pembahasan:</strong> ${q.pembahasan}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('btn-submit').disabled = false;
+}
+
+function selectOption(qi, oi) {
+  if (submitted) return;
+  answered[qi] = oi;
+  updateProgress();
+
+  const d = DATA[current];
+  for (let j = 0; j < d.questions[qi].opts.length; j++) {
+    const btn = document.getElementById(`opt-${qi}-${j}`);
+    btn.classList.remove('selected');
+  }
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+}
+
+function updateProgress() {
+  const done = answered.filter(a => a !== null).length;
+  const total = DATA[current].questions.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('quiz-meta').textContent = done + ' / ' + total + ' soal dijawab';
+}
+
+function submitQuiz() {
+  submitted = true;
+  document.getElementById('btn-submit').disabled = true;
+
+  const d = DATA[current];
+  let benar = 0;
+  let salah = 0;
+
+  d.questions.forEach((q, i) => {
+    const userAns = answered[i];
+    const correct = q.ans;
+
+    // Disable all options
+    for (let j = 0; j < q.opts.length; j++) {
+      const btn = document.getElementById(`opt-${i}-${j}`);
+      btn.disabled = true;
+      btn.classList.remove('selected');
+    }
+
+    // Mark correct
+    document.getElementById(`opt-${i}-${correct}`).classList.add('correct');
+
+    if (userAns !== null) {
+      if (userAns === correct) {
+        benar++;
+      } else {
+        document.getElementById(`opt-${i}-${userAns}`).classList.add('wrong');
+        salah++;
+      }
+    }
+
+    // Show pembahasan
+    document.getElementById(`pem-${i}`).classList.add('show');
+  });
+
+  // Result
+  const total = d.questions.length;
+  const unanswered = total - benar - salah;
+  const score = Math.round((benar / total) * 100);
+
+  const resultPanel = document.getElementById('result-panel');
+  resultPanel.style.display = 'block';
+
+  const circle = document.getElementById('score-circle');
+  circle.className = 'score-circle';
+  if (score >= 80) circle.classList.add('excellent');
+  else if (score >= 60) circle.classList.add('good');
+  else circle.classList.add('low');
+
+  document.getElementById('score-number').textContent = score;
+
+  let title, subtitle;
+  if (score >= 90) { title = '🌟 Luar Biasa!'; subtitle = 'Kamu sangat menguasai materi ini. Pertahankan!'; }
+  else if (score >= 80) { title = '👏 Sangat Bagus!'; subtitle = 'Hampir sempurna! Terus belajar ya.'; }
+  else if (score >= 70) { title = '😊 Bagus!'; subtitle = 'Cukup baik, tapi masih bisa lebih baik lagi!'; }
+  else if (score >= 60) { title = '📚 Cukup'; subtitle = 'Perlu sedikit lebih banyak belajar. Semangat!'; }
+  else { title = '💪 Tetap Semangat!'; subtitle = 'Pelajari kembali materi dan coba ulangi.'; }
+
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-subtitle').textContent = subtitle;
+  document.getElementById('stat-benar').textContent = '✅ Benar: ' + benar;
+  document.getElementById('stat-salah').textContent = '❌ Salah: ' + salah;
+  document.getElementById('stat-total').textContent = '📝 Total: ' + total + ' soal';
+
+  resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  startQuiz(current);
+}
+
+function goHome() {
+  document.getElementById('quiz-panel').style.display = 'none';
+  document.getElementById('home-panel').style.display = 'block';
+  current = null;
+}
+</script>
+</body>
+</html>
